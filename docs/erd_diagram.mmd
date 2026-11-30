@@ -1,0 +1,29 @@
+erDiagram
+    branches ||--o{ tables : has
+    branches ||--o{ employees : employs
+    branches ||--o{ reservations : hosts
+    branches ||--o{ orders : processes
+    branches ||--o{ inventory : stores
+    branches ||--o{ deliveries : receives
+
+    customers ||--o{ reservations : makes
+    customers ||--o{ orders : places
+    customers ||--o{ customer_feedback : writes
+
+    tables ||--o{ reservations : reserved_in
+    tables ||--o{ orders : seated_at
+
+    categories ||--o{ menu_items : groups
+    menu_items ||--o{ order_items : ordered_as
+    menu_items ||--o{ recipes : uses
+
+    ingredients ||--o{ recipes : required_in
+    ingredients ||--o{ inventory : tracked_in
+    ingredients ||--o{ stock_movements : moved_in
+    ingredients ||--o{ deliveries : supplied_in
+
+    suppliers ||--o{ deliveries : provides
+
+    orders ||--o{ order_items : contains
+    orders ||--o{ payments : paid_via
+    orders ||--o| customer_feedback : reviewed_by
