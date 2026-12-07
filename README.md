@@ -1,44 +1,50 @@
-
 # Мейрамхананы басқару жүйесі (Restaurant Management System — CASE 05)
 
-SQL және деректер қорын басқару пәні бойынша қорытынды жоба. ДҚБЖ: PostgreSQL 18 | Жоба тақырыбы: Restaurant Management System | Деректер кезеңі: 01.12.2025 – 27.11.2026 | Филиалдар саны: 10 | Қызметкерлер саны: 50 | Үстелдер саны: 100 | Клиенттер саны: 500 | Тапсырыстар саны: 1 200
-
+SQL және деректер қорын басқару пәні бойынша қорытынды жоба. ДҚБЖ: PostgreSQL | Жоба тақырыбы: Restaurant Management System | Филиалдар саны: 4 | Қызметкерлер саны: 7 | Үстелдер саны: 8 | Клиенттер саны: 5 | Тапсырыстар саны: 5
 
 ## Жобаның мақсаты
 
-Мейрамхананың күнделікті жұмысын автоматтандыру, тапсырыстарды басқару, сатылым көлемін есептеу, қоймадағы өнімдерді бақылау және филиалдардың жұмыс тиімділігін PostgreSQL деректер қоры арқылы талдау. 
-
+Мейрамхананың күнделікті жұмысын басқару, тапсырыстарды тіркеу, сатылымды есептеу, қоймадағы өнімдерді бақылау және клиенттер туралы ақпаратты PostgreSQL деректер қоры арқылы талдау.
 
 ## Жоба құрылымы
 
 ```text
 restaurant-management-system/
 ├── README.md
-├── docs/
-│   ├── Technical_Documentation.docx  — №1 Техникалық құжаттама
-│   ├── ERD_diagram.pdf               — №2 ER-диаграмма (pgAdmin)
-│   └── Final_Business_Report.docx    — №7 Қорытынды бизнес-есеп
 ├── database/
-│   ├── 01_create_tables.sql          — №3 Кестелер құрылымы (14 кесте, DDL)
-│   └── 02_insert_data.sql            — №4 Тест деректері (INSERT INTO)
+│   ├── 01_create_tables.sql
+│   ├── 02_insert_data.sql
+│   ├── 03_constraints.sql
+│   └── 04_queries.sql
+├── docs/
 ├── queries/
-│   └── queries.sql                   — №5 Аналитикалық сұраулар
-├── screenshots/
-│   └── Execution_Screenshots.pdf     — №6 Сұраулардың скриншоттары
+├── results/
 └── presentation/
-    └── Restaurant_Presentation.pptx  — №8 Презентация
 ```
 
-## Іске қосу реті (pgAdmin)
+## Іске қосу реті (pgAdmin 4)
 
-1. `CREATE DATABASE restaurant_management;`
-2. `restaurant_management` базасында Query Tool ашып, `database/01_create_tables.sql` орындау
-3. `database/02_insert_data.sql` орындау 
-4. `queries/queries.sql` ішіндегі сұрауларды бір-бірлеп орындау.
-5. Соңғы бөлімдегі `ALTER`, `UPDATE`, `DELETE`, `DROP` командаларын деректерді өзгертуі мүмкін болғандықтан ең соңында орындау.
+1. `restaurant_management` деректер қорын құру.
+2. `01_create_tables.sql` файлын орындау.
+3. `02_insert_data.sql` файлын орындау.
+4. `03_constraints.sql` файлын орындау.
+5. `04_queries.sql` файлын орындау.
+6. Сұраныстар нәтижелерін тексеру.
 
+## Деректер қорының құрылымы
 
-Деректер көлемі
-№ 1 — branches: 10 | № 2 — employees: 50 | № 3 — customers: 500 | № 4 — tables: 100 | № 5 — menu_categories: 10 | № 6 — menu_items: 80 | № 7 — orders: 1 200 | № 8 — order_details: 2 500 | № 9 — reservations: 300 | № 10 — payments: 1 100 | № 11 — suppliers: 30 | № 12 — ingredients: 100 | № 13 — inventory: 200 | № 14 — deliveries: 150.
+Барлығы 17 кесте: branches – филиалдар, customers – клиенттер, tables – үстелдер, reservations – брондау, categories – санаттар, menu_items – мәзір, ingredients – ингредиенттер, recipes – рецептер, suppliers – жеткізушілер, inventory – қойма, stock_movements – өнім қозғалысы, employees – қызметкерлер, orders – тапсырыстар, order_items – тапсырыс құрамы, payments – төлемдер, deliveries – жеткізілімдер, customer_feedback – клиент пікірлері.
 
-Барлығы: 14 кесте.
+## Деректер көлемі
+
+branches – 4 | customers – 5 | tables – 8 | reservations – 5 | categories – 5 | menu_items – 7 | ingredients – 7 | recipes – 7 | suppliers – 3 | inventory – 28 | stock_movements – 4 | employees – 7 | orders – 5 | order_items – 12 | payments – 4 | deliveries – 4 | customer_feedback – 4.
+
+**Барлығы: 17 кесте.**
+
+## Қолданылған SQL командалары
+
+CREATE TABLE, INSERT INTO, ALTER TABLE, CHECK, CREATE INDEX, SELECT, JOIN, GROUP BY, HAVING, ORDER BY, SUBQUERY және VIEW.
+
+## Жобаның нәтижесі
+
+PostgreSQL жүйесінде мейрамхананы басқаруға арналған 17 кестеден тұратын деректер қоры құрылды. Кестелер өзара байланыстырылып, тест деректері енгізілді. Деректерді тексеру, сақтау және талдау үшін SQL сұраныстары, шектеулер мен индекстер қолданылды.
