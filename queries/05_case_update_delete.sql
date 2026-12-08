@@ -7,12 +7,12 @@ SELECT order_id,
        END AS чек_сегменті
 FROM orders;
 
--- Орташа чекті реттеу (акциялық бағаны жаңарту)
+
 UPDATE order_items
 SET unit_price = 4200.00
 WHERE order_id = 1 AND item_id = 6;
 
--- Тапсырыс жалпы сомасын қайта есептеу
+
 UPDATE orders o
 SET total_amount = sub.calc_total
 FROM (
@@ -22,7 +22,7 @@ FROM (
 ) sub
 WHERE o.order_id = sub.order_id;
 
--- Ингредиентті есептен шығару мысалы (транзакция арқылы)
+
 BEGIN;
 
 UPDATE inventory
@@ -35,7 +35,7 @@ VALUES (1, 1, 'OUT', 0.700, 'Рибай стейк тапсырысы бойын
 
 COMMIT;
 
--- Бас тартылған ескі брондауларды өшіру үлгісі
+
 DELETE FROM reservations
 WHERE status = 'Cancelled'
   AND reserved_for < CURRENT_TIMESTAMP - INTERVAL '1 day';
