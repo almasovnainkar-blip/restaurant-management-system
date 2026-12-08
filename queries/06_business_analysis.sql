@@ -1,4 +1,4 @@
--- 1. Ең танымал тағамдар
+
 SELECT m.item_name,
        cat.category_name,
        SUM(oi.quantity) AS сатылған_порция,
@@ -11,7 +11,7 @@ WHERE o.order_status <> 'Cancelled'
 GROUP BY m.item_id, m.item_name, cat.category_name
 ORDER BY сатылған_порция DESC, тағам_түсімі DESC;
 
--- 2. Филиалдар бойынша табыс, орташа чек және қонақ бағасы
+
 SELECT b.branch_name,
        b.city,
        COUNT(DISTINCT o.order_id) AS жабылған_тапсырыстар,
@@ -25,7 +25,7 @@ LEFT JOIN customer_feedback cf ON cf.order_id = o.order_id
 GROUP BY b.branch_id, b.branch_name, b.city
 ORDER BY жалпы_түсім DESC;
 
--- 3. Сағаттық пик жүктемесі
+
 SELECT EXTRACT(HOUR FROM ordered_at)::INT AS сағат,
        COUNT(*) AS тапсырыс_саны,
        SUM(total_amount) AS сомасы
@@ -33,7 +33,7 @@ FROM orders
 GROUP BY EXTRACT(HOUR FROM ordered_at)
 ORDER BY сағат;
 
--- 4. Қоймада таусылған немесе аз қалған ингредиенттер
+
 SELECT b.branch_name,
        i.ingredient_name,
        inv.quantity_on_hand AS қалдық,
