@@ -1,15 +1,15 @@
-SELECT branch_id, branch_name, city, opened_at
-FROM branches
-ORDER BY branch_id;
+select branch_id, branch_name, city, opened_at
+from branches
+order by branch_id;
 
-SELECT item_id, item_name, price, prep_time_min, is_available
-FROM menu_items
-ORDER BY price DESC;
+select item_id, item_name, price, prep_time_min, is_available
+from menu_items
+order by price desc;
 
-SELECT customer_id, full_name, vip_level, phone
-FROM customers
-ORDER BY full_name;
+select customer_id, full_name, vip_level, phone
+from customers
+order by full_name;
 
-SELECT table_id, branch_id, table_number, seats, zone, is_active
-FROM tables
-ORDER BY branch_id, table_number;
+select table_id, branch_id, table_number, seats, zone, is_active
+from tables
+order by branch_id, table_number;
