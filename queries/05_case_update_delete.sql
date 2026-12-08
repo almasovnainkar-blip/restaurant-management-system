@@ -1,41 +1,41 @@
-SELECT order_id,
+select order_id,
        total_amount,
-       CASE
-           WHEN total_amount >= 50000 THEN 'VIP Чек'
-           WHEN total_amount >= 25000 THEN 'Орташа-Жоғары Чек'
-           ELSE 'Стандарт Чек'
-       END AS чек_сегменті
-FROM orders;
+       case
+           when total_amount >= 50000 then 'VIP Чек'
+           when total_amount >= 25000 then 'Орташа-Жоғары Чек'
+           else 'Стандарт Чек'
+       end as чек_сегменті
+from orders;
 
 
-UPDATE order_items
-SET unit_price = 4200.00
-WHERE order_id = 1 AND item_id = 6;
+update order_items
+set unit_price = 4200.00
+where order_id = 1 and item_id = 6;
 
 
-UPDATE orders o
-SET total_amount = sub.calc_total
-FROM (
-    SELECT order_id, SUM(quantity * unit_price) AS calc_total
-    FROM order_items
-    GROUP BY order_id
+update orders o
+set total_amount = sub.calc_total
+from (
+    select order_id, sum(quantity * unit_price) as calc_total
+    from order_items
+    group by order_id
 ) sub
-WHERE o.order_id = sub.order_id;
+where o.order_id = sub.order_id;
 
 
-BEGIN;
+begin;
 
-UPDATE inventory
-SET quantity_on_hand = quantity_on_hand - 0.700,
-    updated_at = CURRENT_TIMESTAMP
-WHERE branch_id = 1 AND ingredient_id = 1;
+update inventory
+set quantity_on_hand = quantity_on_hand - 0.700,
+    updated_at = current_timestamp
+where branch_id = 1 and ingredient_id = 1;
 
-INSERT INTO stock_movements (branch_id, ingredient_id, movement_type, quantity, note)
-VALUES (1, 1, 'OUT', 0.700, 'Рибай стейк тапсырысы бойынша есептен шығару');
+insert into stock_movements (branch_id, ingredient_id, movement_type, quantity, note)
+values (1, 1, 'OUT', 0.700, 'Рибай стейк тапсырысы бойынша есептен шығару');
 
-COMMIT;
+commit;
 
 
-DELETE FROM reservations
-WHERE status = 'Cancelled'
-  AND reserved_for < CURRENT_TIMESTAMP - INTERVAL '1 day';
+delete from reservations
+where status = 'Cancelled'
+  and reserved_for < current_timestamp - interval '1 day';
