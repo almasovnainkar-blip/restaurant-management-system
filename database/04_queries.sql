@@ -1,19 +1,18 @@
 
--- 1. SHOW ALL BRANCHES
+
 
 SELECT *
 FROM branches
 ORDER BY branch_id;
 
 
--- 2. SHOW ALL CUSTOMERS
+
 
 SELECT *
 FROM customers
 ORDER BY customer_id;
 
 
--- 3. SHOW MENU ITEMS WITH CATEGORY
 
 SELECT
     m.item_id,
@@ -26,7 +25,7 @@ JOIN categories c ON m.category_id = c.category_id
 ORDER BY m.price DESC;
 
 
--- 4. SHOW ORDERS WITH CUSTOMER AND BRANCH
+
 
 SELECT
     o.order_id,
@@ -41,7 +40,7 @@ JOIN branches b ON o.branch_id = b.branch_id
 ORDER BY o.order_id;
 
 
--- 5. SHOW ORDER DETAILS
+
 
 SELECT
     o.order_id,
@@ -55,7 +54,7 @@ JOIN menu_items m ON oi.item_id = m.item_id
 ORDER BY o.order_id;
 
 
--- 6. TOTAL REVENUE BY BRANCH
+
 
 SELECT
     b.branch_name,
@@ -68,7 +67,7 @@ GROUP BY b.branch_name
 ORDER BY total_revenue DESC;
 
 
--- 7. NUMBER OF ORDERS BY BRANCH
+
 
 SELECT
     b.branch_name,
@@ -79,7 +78,7 @@ GROUP BY b.branch_name
 ORDER BY total_orders DESC;
 
 
--- 8. CUSTOMERS WITH MORE THAN ONE ORDER
+
 
 SELECT
     c.full_name,
@@ -90,14 +89,13 @@ GROUP BY c.customer_id, c.full_name
 HAVING COUNT(o.order_id) > 1;
 
 
--- 9. AVERAGE ORDER AMOUNT
+
 
 SELECT
     ROUND(AVG(total_amount), 2) AS average_order_amount
 FROM orders;
 
 
--- 10. MOST POPULAR MENU ITEMS
 
 SELECT
     m.item_name,
@@ -108,7 +106,7 @@ GROUP BY m.item_id, m.item_name
 ORDER BY total_sold DESC;
 
 
--- 11. EMPLOYEES WITH THEIR BRANCHES
+
 
 SELECT
     e.full_name,
@@ -120,7 +118,7 @@ JOIN branches b ON e.branch_id = b.branch_id
 ORDER BY e.salary DESC;
 
 
--- 12. INVENTORY WITH INGREDIENT NAMES
+
 
 SELECT
     b.branch_name,
@@ -133,7 +131,7 @@ JOIN ingredients i ON inv.ingredient_id = i.ingredient_id
 ORDER BY b.branch_name, i.ingredient_name;
 
 
--- 13. INGREDIENTS BELOW REORDER LEVEL
+
 
 SELECT
     i.ingredient_name,
@@ -147,7 +145,7 @@ WHERE inv.quantity_on_hand < i.reorder_level
 ORDER BY inv.quantity_on_hand;
 
 
--- 14. ORDERS ABOVE AVERAGE AMOUNT
+
 
 SELECT
     order_id,
@@ -160,7 +158,7 @@ WHERE total_amount > (
 ORDER BY total_amount DESC;
 
 
--- 15. CUSTOMERS WHO MADE PAYMENTS
+
 
 SELECT
     full_name,
@@ -173,7 +171,7 @@ WHERE customer_id IN (
 );
 
 
--- 16. CUSTOMER FEEDBACK
+
 
 SELECT
     c.full_name,
@@ -186,7 +184,7 @@ JOIN orders o ON f.order_id = o.order_id
 ORDER BY f.rating DESC;
 
 
--- 17. CREATE VIEW: CUSTOMER ORDERS
+
 
 CREATE OR REPLACE VIEW customer_orders AS
 SELECT
@@ -201,7 +199,7 @@ LEFT JOIN customers c ON o.customer_id = c.customer_id
 JOIN branches b ON o.branch_id = b.branch_id;
 
 
--- 18. CREATE VIEW: BRANCH REVENUE
+
 
 CREATE OR REPLACE VIEW branch_revenue AS
 SELECT
@@ -215,7 +213,7 @@ LEFT JOIN payments p
 GROUP BY b.branch_id, b.branch_name;
 
 
--- 19. CREATE VIEW: POPULAR DISHES
+
 
 CREATE OR REPLACE VIEW popular_dishes AS
 SELECT
@@ -226,7 +224,7 @@ JOIN order_items oi ON m.item_id = oi.item_id
 GROUP BY m.item_id, m.item_name;
 
 
--- 20. CREATE VIEW: LOW STOCK
+
 
 CREATE OR REPLACE VIEW low_stock AS
 SELECT
@@ -240,26 +238,26 @@ JOIN ingredients i ON inv.ingredient_id = i.ingredient_id
 WHERE inv.quantity_on_hand < i.reorder_level;
 
 
--- 21. CHECK CUSTOMER ORDERS VIEW
+
 
 SELECT *
 FROM customer_orders;
 
 
--- 22. CHECK BRANCH REVENUE VIEW
+
 
 SELECT *
 FROM branch_revenue;
 
 
--- 23. CHECK POPULAR DISHES VIEW
+
 
 SELECT *
 FROM popular_dishes
 ORDER BY total_sold DESC;
 
 
--- 24. CHECK LOW STOCK VIEW
+
 
 SELECT *
 FROM low_stock;
