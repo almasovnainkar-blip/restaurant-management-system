@@ -1,25 +1,25 @@
-SELECT b.branch_name,
-       COUNT(o.order_id) AS тапсырыс_саны,
-       COALESCE(SUM(p.amount), 0) AS жалпы_түсім,
-       COALESCE(ROUND(AVG(p.amount), 2), 0) AS орташа_чек
-FROM branches b
-LEFT JOIN orders o ON o.branch_id = b.branch_id AND o.order_status = 'Closed'
-LEFT JOIN payments p ON p.order_id = o.order_id AND p.status = 'Paid'
-GROUP BY b.branch_id, b.branch_name
-ORDER BY жалпы_түсім DESC;
+select b.branch_name,
+       count(o.order_id) as тапсырыс_саны,
+       coalesce(sum(p.amount), 0) as жалпы_түсім,
+       coalesce(round(avg(p.amount), 2), 0) as орташа_чек
+from branches b
+left join orders o on o.branch_id = b.branch_id and o.order_status = 'Closed'
+left join payments p on p.order_id = o.order_id and p.status = 'Paid'
+group by b.branch_id, b.branch_name
+order by жалпы_түсім desc;
 
-SELECT EXTRACT(HOUR FROM ordered_at)::INT AS сағат,
-       COUNT(*) AS тапсырыс_саны,
-       SUM(total_amount) AS сомасы
-FROM orders
-GROUP BY EXTRACT(HOUR FROM ordered_at)
-ORDER BY тапсырыс_саны DESC, сағат;
+select extract(hour from ordered_at)::int as сағат,
+       count(*) as тапсырыс_саны,
+       sum(total_amount) as сомасы
+from orders
+group by extract(hour from ordered_at)
+order by тапсырыс_саны desc, сағат;
 
-SELECT cat.category_name,
-       COUNT(m.item_id) AS тағам_саны,
-       ROUND(AVG(m.price), 2) AS орташа_баға
-FROM categories cat
-JOIN menu_items m ON m.category_id = cat.category_id
-GROUP BY cat.category_id, cat.category_name
-HAVING AVG(m.price) >= 4000
-ORDER BY орташа_баға DESC;
+select cat.category_name,
+       count(m.item_id) as тағам_саны,
+       round(avg(m.price), 2) as орташа_баға
+from categories cat
+join menu_items m on m.category_id = cat.category_id
+group by cat.category_id, cat.category_name
+having avg(m.price) >= 4000
+order by орташа_баға desc;
