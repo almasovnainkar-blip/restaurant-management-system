@@ -1,21 +1,21 @@
-SELECT item_name, price, prep_time_min
-FROM menu_items
-WHERE is_available = TRUE
-  AND price >= 10000
-ORDER BY price DESC;
+select item_name, price, prep_time_min
+from menu_items
+where is_available = true
+  and price >= 10000
+order by price desc;
 
-SELECT reservation_id, customer_id, branch_id, reserved_for, guests_count, status
-FROM reservations
-WHERE status = 'Booked'
-  AND guests_count >= 4
-ORDER BY reserved_for;
+select reservation_id, customer_id, branch_id, reserved_for, guests_count, status
+from reservations
+where status = 'Booked'
+  and guests_count >= 4
+order by reserved_for;
 
-SELECT order_id, branch_id, ordered_at, kitchen_status, order_status, total_amount
-FROM orders
-WHERE order_status = 'Open'
-   OR kitchen_status = 'Preparing';
+select order_id, branch_id, ordered_at, kitchen_status, order_status, total_amount
+from orders
+where order_status = 'Open'
+   or kitchen_status = 'Preparing';
 
-SELECT customer_id, full_name, vip_level
-FROM customers
-WHERE vip_level IN ('VIP', 'Gold')
-ORDER BY full_name;
+select customer_id, full_name, vip_level
+from customers
+where vip_level in ('VIP', 'Gold')
+order by full_name;
